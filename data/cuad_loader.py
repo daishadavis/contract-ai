@@ -1,29 +1,15 @@
 import pandas as pd
 from datasets import load_dataset
 
-def extract_text(pdf_obj):
-    """Exract text from a pdfplumber PDF object"""
-    try:
-        text = ""
-        for page in pdf_obj.pages:
-            text += page.extract_text() or ""
-        return text.strip()
-    except Exception:
-        return
-
 def load_cuad():
+    """Loads and explores the CUAD labeled clause dataset from Hugging Face."""
     # Load the CUAD dataset from Hugging Face
     print("Load CUAD dataset...")
-    dataset = load_dataset("theatticusproject/cuad", verification_mode="no_checks") 
-    
-    print("Extracting text from PDFs (this may take a minute)...")
-    records = []
-    for row in dataset["train"]:
-        text = extract_text(row["pdf"])
-        records.append({"text": text})
+    dataset = load_dataset("dvgodoy/CUAD_v1_Contract_Understanding_clause_classification") 
+
         
     #Convert into a DataFrame
-    df = pd.DataFrame(records)
+    df = pd.DataFrame(dataset["train"])
     
     #Explore It
     print("\n --- Data Shape ---")
@@ -37,6 +23,9 @@ def load_cuad():
     
     print("\n --- Data types ---")
     print(df.dtypes)
+    
+    print("\n --- First row ---")
+    print(df.iloc[0])
     
     return df
 
