@@ -27,8 +27,7 @@ def train_model(X_train, y_train):
         ('classifier', LogisticRegression())
     ])
     
-    model.fit(X_train, y_train)
-    
+    model.fit(X_train, y_train)   
     return model
 
 def evaluate_model(model, X_test, y_test):
@@ -38,7 +37,7 @@ def evaluate_model(model, X_test, y_test):
     
 
 if __name__ == '__main__':
-    df = get_data()                                    # save the output
-    X_train, X_test, y_train, y_test = split_data(df) # save the output
-    model = train_model(X_train, y_train)              # save the output
-    evaluate_model(model, X_test, y_test)              # no need to save this one
+    df = get_data()                                    
+    X_train, X_test, y_train, y_test = split_data(df) 
+    model = train_model(X_train, y_train)              
+    evaluate_model(model, X_test, y_test)              
