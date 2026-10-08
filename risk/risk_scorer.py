@@ -53,8 +53,10 @@ risk_map = {
 
 def score_clause(clause_type):
     """Function to Map clause type to risk level"""
-    risk_level = risk_map.get(clause_type, "Unknown")
-    return risk_level
+    for key in risk_map:
+        if key.lower() == clause_type.lower():
+            return risk_map[key]
+    return "Unknown"
 
 def score_dataframe(df):
     """Applying score_clause to every row in label column"""
