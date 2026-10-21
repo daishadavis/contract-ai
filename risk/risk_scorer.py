@@ -5,13 +5,13 @@ from preprocessing.clause_splitter import preprocessing
 risk_map = {
     # High risk — one-sided or dangerous
     "Termination for Convenience": "High",
-    "Limitation of Liability": "High",
-    "Indemnification": "High",
     "Uncapped Liability": "High",
     "IP Ownership Assignment": "High",
     "Non-Compete": "High",
     "Exclusivity": "High",
     "Non-Disparagement": "High",
+    "Unlimited/All-You-Can-Eat-License": "High",
+    "Cap on Liability": "High",
     # Medium risk — unusual but not dangerous
     "Most Favored Nation": "Medium",
     "Audit Rights": "Medium",
@@ -22,6 +22,7 @@ risk_map = {
     "Anti-Assignment": "Medium",
     "Revenue/Profit Sharing": "Medium",
     "Joint IP Ownership": "Medium",
+    "Irrevocable or Perpetual License": "Medium",
     # Low risk — standard balanced language
     "Governing Law": "Low",
     "Parties": "Low",
@@ -33,21 +34,20 @@ risk_map = {
     "Insurance": "Low",
     "Covenant Not to Sue": "Low",
     "Third Party Beneficiary": "Low",
-    "Arbitration": "Low",
-    "Dispute Resolution": "Low",
     "Liquidated Damages": "Low",
     "License Grant": "Low",
     "Non-Transferable License": "Low",
     "Affiliate License-Licensee": "Low",
     "Affiliate License-Licensor": "Low",
-    "Cap on Liability": "Low",
     "Rofr/Rofo/Rofn": "Low",
     "Post-Termination Services": "Low",
     "Source Code Escrow": "Low",
     "Competitive Restriction Exception": "Low",
     "No-Solicit of Employees": "Low",
     "No-Solicit of Customers": "Low",
-    "Irrevocable or Perpetual License": "Medium",
+    "Renewal Term": "Low",
+    "Document Name": "Low",
+
 }
 
 

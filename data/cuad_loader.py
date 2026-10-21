@@ -12,20 +12,20 @@ def load_cuad():
     df = pd.DataFrame(dataset["train"])
     
     #Explore It
-    print("\n --- Data Shape ---")
-    print(df.shape) # rows and columns
+    # print("\n --- Data Shape ---")
+    # print(df.shape) # rows and columns
     
-    print("\n --- Columns ---")
-    print(df.columns.tolist())
+    # print("\n --- Columns ---")
+    # print(df.columns.tolist())
     
-    print("\n --- First 3 rows ---")
-    print(df.head(3))
+    # print("\n --- First 3 rows ---")
+    # print(df.head(3))
     
-    print("\n --- Data types ---")
-    print(df.dtypes)
+    # print("\n --- Data types ---")
+    # print(df.dtypes)
     
-    print("\n --- First row ---")
-    print(df.iloc[0])
+    # print("\n --- First row ---")
+    # print(df.iloc[0])
     
     return df
 
