@@ -1,0 +1,23 @@
+SERVICES AGREEMENT
+
+This Services Agreement is entered into as of March 1, 2025 by and between Northwind Analytics Inc. and Harbor Retail LLC.
+
+1. Term. This Agreement begins on the Effective Date and continues for two years. It renews automatically for successive one-year terms unless either party gives notice of non-renewal at least 60 days before the end of the current term.
+
+2. Termination. Either party may terminate this Agreement at any time, for any reason or no reason, on 10 days' written notice.
+
+3. Exclusivity. During the term, Harbor Retail shall not engage any other provider for analytics services of the kind described in this Agreement.
+
+4. Non-Compete. For one year after this Agreement ends, Northwind shall not provide similar services to any direct competitor of Harbor Retail.
+
+5. Intellectual Property. All work product created by Northwind under this Agreement, including all intellectual property rights in it, shall be the sole property of Harbor Retail.
+
+6. Audit. Harbor Retail may audit Northwind's records relating to the services once per calendar year on 30 days' notice.
+
+7. Assignment. Neither party may assign this Agreement without the prior written consent of the other party.
+
+8. Insurance. Northwind shall maintain general liability insurance of at least $1,000,000 per occurrence during the term.
+
+9. Governing Law. This Agreement is governed by the laws of the State of New York.
+
+IN WITNESS WHEREOF, the parties have signed this Agreement as of the date above.

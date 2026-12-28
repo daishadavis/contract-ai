@@ -1,0 +1,1072 @@
+:root {
+  --paper: #f4f4f2;
+  --surface: #ffffff;
+  --ink: #18191c;
+  --muted: #55585e;
+  --line: #d6d6d2;
+  --mark: #18191c;
+
+  /* Risk colors: tinted fill for the text, darker shade for the underline. */
+  --high-fill: #f8d0cb;
+  --high-line: #b3261e;
+  --medium-fill: #f6e39a;
+  --medium-line: #6e5000;
+  --low-fill: #cbe9d3;
+  --low-line: #1f7038;
+
+  color-scheme: light;
+  color: var(--ink);
+  background: var(--paper);
+  font-family: 'Figtree', system-ui, sans-serif;
+  font-size: 100%;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
+
+.visually-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  inset-block-start: -10rem;
+  inset-inline-start: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 0.5rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+}
+
+.is-error {
+  color: var(--high-line);
+}
+
+/* ---------- Logo ---------- */
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.36em;
+  white-space: nowrap;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.logo-mark {
+  flex: none;
+  /* The open brackets read lighter than the bold name, so the mark runs a little larger. */
+  inline-size: 1.3em;
+  block-size: 1.3em;
+  /* Sit the page on the baseline of the name. */
+  translate: 0 -0.02em;
+}
+
+.footer-logo {
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+/* ---------- Highlights ---------- */
+
+.hl {
+  color: var(--ink);
+  padding: 0.08em 0.12em;
+  border-radius: 0.2em;
+  border-bottom: 2px solid;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* Fill color plus a different underline style, so the level isn't shown by color alone. */
+.hl-high {
+  background: var(--high-fill);
+  border-bottom-color: var(--high-line);
+  border-bottom-style: solid;
+}
+
+.hl-medium {
+  background: var(--medium-fill);
+  border-bottom-color: var(--medium-line);
+  border-bottom-style: dashed;
+}
+
+.hl-low {
+  background: var(--low-fill);
+  border-bottom-color: var(--low-line);
+  border-bottom-style: dotted;
+}
+
+.swatch {
+  display: inline-block;
+  inline-size: 0.95em;
+  block-size: 0.95em;
+  padding: 0;
+  margin-inline-end: 0.4em;
+  vertical-align: -0.12em;
+  border-radius: 0.2em;
+  border-bottom-width: 3px;
+}
+
+.count {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Hero: upload ---------- */
+
+.ts-courier.hero {
+  --space: clamp(1.25rem, 3.4vw, 4.5rem);
+  position: relative;
+  min-block-size: min(94svh, 62rem);
+  row-gap: clamp(1.1rem, 2vw, 2rem);
+  column-gap: clamp(2rem, 4vw, 5rem);
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: auto 1fr auto auto auto 1fr;
+  grid-template-areas:
+    'menu menu'
+    '. other'
+    'title other'
+    'context other'
+    'action other'
+    '. other';
+  align-items: start;
+  overflow: clip;
+}
+
+.ts-courier > .menu {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.4rem 1.4rem;
+  font-size: 1.0625rem;
+  justify-self: stretch;
+  position: relative;
+  z-index: 2;
+}
+
+.ts-courier > .menu > [rel~='home'] {
+  font-size: 1.5rem;
+  margin-inline-end: auto;
+}
+
+.ts-courier > .menu a {
+  text-decoration: none;
+}
+
+.ts-courier > .menu a:hover {
+  text-decoration: underline;
+}
+
+.ts-courier > .title {
+  font-size: clamp(2.4rem, 3.95vw, 5rem);
+  line-height: 1.02;
+}
+
+.ts-courier > .context {
+  color: var(--muted);
+  max-inline-size: 32ch;
+}
+
+.ts-courier > .action {
+  display: grid;
+  justify-items: start;
+  justify-self: start;
+  text-align: start;
+  gap: 0.6rem;
+  align-self: start;
+  margin-block-start: 0.5rem;
+}
+
+.action-note {
+  margin: 0;
+  max-inline-size: 36ch;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* The product window, a drawn PDF on its way in, and flat shapes behind them. */
+.ts-courier > .hero-visual {
+  position: relative;
+  align-self: center;
+  justify-self: stretch;
+  margin: 0;
+  padding-block: clamp(2rem, 5vw, 4rem) 2.5rem;
+  padding-inline-start: clamp(3rem, 7vw, 7rem);
+}
+
+.ts-courier > .hero-visual > .hero-ground {
+  position: absolute;
+  inset: -4% -12% 0 0;
+  inline-size: 112%;
+  block-size: 104%;
+  z-index: -1;
+}
+
+.app-window {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+  border-radius: 0.9rem;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.6) inset,
+    0 2px 6px rgb(24 25 28 / 0.08),
+    0 24px 48px -12px rgb(24 25 28 / 0.28);
+}
+
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.7rem 1rem;
+  background: #ececea;
+  border-block-end: 1px solid var(--line);
+}
+
+.app-bar span {
+  inline-size: 0.7rem;
+  block-size: 0.7rem;
+  border-radius: 50%;
+  background: #c9c9c5;
+}
+
+/* Beats the skill's `.ts-courier > .other svg` sizing. */
+.ts-courier > .hero-visual .app-bar .logo-mark {
+  inline-size: 1.1em;
+  block-size: 1.1em;
+  max-block-size: none;
+  margin: 0;
+}
+
+.app-bar p {
+  margin: 0 auto;
+  padding-inline-end: 2.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.app-body {
+  display: grid;
+  gap: 0.75rem;
+  padding: clamp(1rem, 1.8vw, 1.6rem);
+}
+
+.app-file {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
+  font-weight: 650;
+  line-height: 1.1;
+}
+
+.app-summary {
+  margin: -0.4rem 0 0;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.app-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.app-counts li {
+  padding: 0.3rem 0.7rem;
+  border-inline-start: 4px solid;
+  border-radius: 0.4rem;
+}
+
+.app-counts strong {
+  font-size: 1.1rem;
+}
+
+.app-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.55rem;
+}
+
+.app-cards .clause {
+  padding: 0.65rem 0.8rem;
+  border-inline-start-width: 4px;
+}
+
+.app-cards .clause-type {
+  font-size: 0.95rem;
+}
+
+.app-cards .clause-level,
+.app-cards .clause-meta {
+  font-size: 0.8rem;
+}
+
+/* Beats the skill's `.ts-courier > .other svg` sizing. */
+.ts-courier > .hero-visual > :is(.hero-pdf, .hero-ground) {
+  max-block-size: none;
+  margin: 0;
+}
+
+.ts-courier > .hero-visual > .hero-pdf {
+  position: absolute;
+  inline-size: clamp(7rem, 12vw, 11rem);
+  block-size: auto;
+  inset-inline-start: 0;
+  inset-block-end: 0.5rem;
+  transform: rotate(-8deg);
+  transform-origin: 50% 100%;
+  z-index: 1;
+}
+
+.hero-pdf.is-busy {
+  animation: hand-over 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes hand-over {
+  to {
+    transform: rotate(-3deg) translate(14%, -6%);
+  }
+}
+
+.hero-visual figcaption {
+  position: absolute;
+  inset-inline-end: 0;
+  inset-block-end: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+/* Dropping a file anywhere in the hero. */
+.drop-overlay {
+  position: absolute;
+  inset: 0.75rem;
+  z-index: 5;
+  display: none;
+  place-items: center;
+  border: 2px dashed var(--ink);
+  border-radius: 1.25rem;
+  background: rgb(244 244 242 / 0.92);
+}
+
+.drop-overlay p {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2.5rem);
+  font-weight: 600;
+}
+
+.hero.is-dragging .drop-overlay {
+  display: grid;
+}
+
+/* ---------- Closing call to action ---------- */
+
+.cta-band {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+  margin: 0 clamp(1.25rem, 4vw, 6rem) clamp(3rem, 6vw, 6rem);
+  padding: clamp(2.5rem, 6vw, 5.5rem) clamp(1.5rem, 5vw, 5.5rem);
+  overflow: clip;
+  background: var(--low-fill);
+  border-radius: 1.5rem;
+}
+
+.cta-band::before {
+  content: '';
+  position: absolute;
+  inset-block-start: -40%;
+  inset-inline-end: -8%;
+  inline-size: 42%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--medium-fill);
+}
+
+.cta-copy {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+}
+
+.cta-copy h2 {
+  margin: 0;
+  font-size: clamp(2rem, 4.4vw, 4.5rem);
+  font-weight: 560;
+  line-height: 1.02;
+}
+
+.cta-copy p {
+  margin: 0;
+  max-inline-size: 38ch;
+  font-size: 1.125rem;
+}
+
+.cta-button {
+  margin-block-start: 0.5rem;
+}
+
+.cta-pdf {
+  position: relative;
+  inline-size: min(100%, 14rem);
+  justify-self: center;
+  transform: rotate(7deg);
+}
+
+/* ---------- Artwork in the sections ---------- */
+
+.ts-flow > .piece-4 > .art {
+  grid-area: art;
+  padding: clamp(1.25rem, 3vw, 3rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.25rem;
+}
+
+.pipeline-art {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.band-intro {
+  display: grid;
+  align-content: space-between;
+  gap: 2rem;
+}
+
+.model-art {
+  inline-size: min(100%, 26rem);
+}
+
+.sample-text {
+  box-shadow: 0 2px 4px rgb(24 25 28 / 0.06), 0 18px 36px -14px rgb(24 25 28 / 0.22);
+  border-radius: 0.4rem 2rem 0.4rem 0.4rem !important;
+}
+
+
+/* ---------- Clause cards ---------- */
+
+.clause {
+  display: grid;
+  gap: 0.35rem;
+  padding: 0.85rem 1.1rem 0.9rem;
+  border-inline-start: 6px solid;
+  border-radius: 0.5rem;
+}
+
+.clause-high {
+  background: var(--high-fill);
+  border-color: var(--high-line);
+}
+
+.clause-medium {
+  background: var(--medium-fill);
+  border-color: var(--medium-line);
+}
+
+.clause-low {
+  background: var(--low-fill);
+  border-color: var(--low-line);
+}
+
+.clause-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.15rem 1rem;
+}
+
+.clause-type {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+}
+
+.clause-level {
+  margin: 0;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.clause-high .clause-level {
+  color: var(--high-line);
+}
+
+.clause-medium .clause-level {
+  color: var(--medium-line);
+}
+
+.clause-low .clause-level {
+  color: var(--low-line);
+}
+
+.clause-text {
+  margin: 0;
+  line-height: 1.55;
+}
+
+.clause-meta {
+  margin: 0;
+  font-size: 0.9rem;
+  color: #3d4045;
+}
+
+/* ---------- Results ---------- */
+
+.results {
+  display: grid;
+  gap: clamp(1.5rem, 2.5vw, 2.5rem);
+  margin-block-start: clamp(1rem, 3vw, 3rem);
+  padding: clamp(2rem, 4vw, 4.5rem) clamp(1.25rem, 4vw, 6rem);
+  background: var(--surface);
+  border-block: 1px solid var(--line);
+}
+
+.results-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.results-head h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 3.4vw, 3.5rem);
+  font-weight: 560;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.results-head h2:focus {
+  outline: none;
+}
+
+.results-summary {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+.results-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.count-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  padding: 0.55rem 1rem;
+  border-inline-start: 6px solid;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.count-number {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.risk-group {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.risk-group h3 {
+  margin: 0;
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  font-weight: 600;
+}
+
+.risk-group-meaning {
+  margin: -0.5rem 0 0;
+  color: var(--muted);
+}
+
+.clause-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(24rem, 100%), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clause-list > li {
+  display: grid;
+}
+
+.results-empty,
+.risk-group .none {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* Secondary buttons outside the hero use the skill's look in a quieter form. */
+.ts-button {
+  display: inline-block;
+  min-block-size: 3rem;
+  padding: 0.75em 1.35em;
+  border: 0;
+  border-radius: 0.65em;
+  background: var(--ink);
+  color: var(--paper);
+  font: inherit;
+  font-weight: 560;
+  line-height: 1.3;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.ts-button:disabled {
+  cursor: progress;
+  opacity: 0.65;
+}
+
+.ts-button-quiet {
+  background: transparent;
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.ts-button-quiet:hover {
+  background: var(--paper);
+}
+
+@media (max-width: 760px) {
+  .ts-courier.hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    grid-template-areas:
+      'menu'
+      'title'
+      'context'
+      'action'
+      'other';
+    row-gap: 1.25rem;
+    min-block-size: auto;
+  }
+
+  .ts-courier > .menu {
+    flex-wrap: wrap;
+    font-size: 1rem;
+  }
+
+  .ts-courier > .menu > [rel~='home'] {
+    inline-size: 100%;
+  }
+
+  .ts-courier > .title {
+    font-size: clamp(1.9rem, 9.2vw, 3.25rem);
+  }
+
+  .ts-courier > .action,
+  .ts-courier > .action .ts-button {
+    justify-self: stretch;
+    inline-size: 100%;
+  }
+
+  .ts-courier > .hero-visual {
+    padding: 1.5rem 0 3.5rem 2.5rem;
+  }
+
+  .ts-courier > .hero-visual > .hero-ground {
+    inset: 0 -20% 0 -10%;
+    inline-size: 130%;
+  }
+
+  .app-cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .app-cards > :nth-child(n + 3) {
+    display: none;
+  }
+
+  .ts-courier > .hero-visual > .hero-pdf {
+    inline-size: 4.75rem;
+    inset-block-end: 2rem;
+  }
+
+  .hero-visual figcaption {
+    inset-inline-start: 0;
+    text-align: end;
+  }
+
+  .cta-band {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta-pdf {
+    inline-size: 8rem;
+    justify-self: end;
+    margin-block-start: -2rem;
+  }
+}
+
+/* ---------- Sections after the opening ---------- */
+
+.ts-flow {
+  padding-block-end: clamp(4rem, 9vw, 10rem);
+}
+
+.ts-flow h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.ts-flow p,
+.ts-flow ul,
+.ts-flow ol,
+.ts-flow dl {
+  margin: 0;
+}
+
+.ts-flow .heading {
+  font-weight: 540;
+}
+
+.ts-flow .context {
+  color: var(--muted);
+  font-size: 1.0625rem;
+}
+
+/* What the colors mean */
+.level-list {
+  display: grid;
+  gap: 1.1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.level {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.level-name {
+  justify-self: start;
+  font-size: clamp(1.5rem, 2.6vw, 2.6rem);
+  font-weight: 560;
+  line-height: 1.2;
+  border-bottom-width: 3px;
+}
+
+.level-meaning {
+  color: var(--muted);
+}
+
+.level-examples {
+  display: grid;
+  gap: 0.6rem;
+}
+
+.level-examples div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+  gap: 1rem;
+}
+
+.level-examples dt {
+  font-weight: 600;
+}
+
+.level-examples dd {
+  margin: 0;
+}
+
+/* Sample */
+.sample-text {
+  max-block-size: 26rem;
+  margin: 0;
+  padding: clamp(1.25rem, 2.5vw, 2.5rem);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.piece-3 > .action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.piece-3 > .action p {
+  max-inline-size: 40ch;
+  color: var(--muted);
+}
+
+/* How it works */
+.ts-flow > .piece-4 {
+  grid-template-areas:
+    'heading heading heading heading . .'
+    'art art art art art art'
+    '. work work work work .'
+    '. . context context context context';
+}
+
+.steps {
+  display: grid;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: minmax(6rem, 1fr) 3fr;
+  gap: 1.5rem;
+  padding-block: 1.1rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.steps h3 {
+  font-size: clamp(1.25rem, 1.8vw, 1.75rem);
+  font-weight: 540;
+}
+
+.steps p {
+  max-inline-size: 52ch;
+  font-size: 1.0625rem;
+}
+
+/* Clause types */
+.types-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+}
+
+.search {
+  display: grid;
+  gap: 0.35rem;
+  font-size: 0.95rem;
+}
+
+.search input {
+  inline-size: min(20rem, 100%);
+  min-block-size: 2.75rem;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.types-count {
+  margin-block: 0.75rem 1.5rem !important;
+  color: var(--muted);
+}
+
+.type-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr));
+  gap: 2rem;
+}
+
+.type-group h3 {
+  padding-block-end: 0.5rem;
+  margin-block-end: 0.5rem;
+  border-block-end: 1px solid var(--line);
+}
+
+.type-group ul {
+  padding: 0;
+  list-style: none;
+  line-height: 1.85;
+}
+
+.type-group .none {
+  color: var(--muted);
+}
+
+/* Limits */
+.limits {
+  display: grid;
+  gap: 0.9rem;
+  padding-inline-start: 1.1rem;
+  max-inline-size: 48ch !important;
+  color: var(--ink) !important;
+}
+
+/* Data and model */
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 2rem clamp(2rem, 5vw, 6rem);
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1.25rem, 4vw, 6rem);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.band h2 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3.2vw, 4rem);
+  font-weight: 540;
+  line-height: 1.05;
+}
+
+.facts {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.facts dt {
+  color: #b9bbbf;
+  font-size: 0.95rem;
+}
+
+.facts dd {
+  margin: 0;
+  font-size: clamp(1.125rem, 1.5vw, 1.5rem);
+  line-height: 1.35;
+}
+
+.band :focus-visible {
+  outline-color: var(--paper);
+}
+
+/* API */
+.api {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.api p {
+  max-inline-size: 60ch;
+}
+
+.api pre {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  line-height: 1.55;
+}
+
+.api h3 {
+  margin-block-start: 0.5rem;
+  font-size: 1rem;
+}
+
+.piece-8 > .heading {
+  align-self: start;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 2rem clamp(1.25rem, 4vw, 6rem);
+  border-block-start: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.site-footer p {
+  margin: 0;
+}
+
+@media (max-width: 760px) {
+  .ts-flow > .piece-4 {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'heading' 'art' 'work' 'context';
+  }
+
+  .ts-flow > .piece-8 {
+    grid-template-areas: 'heading' 'records' 'action';
+  }
+
+  .steps li {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .band {
+    grid-template-columns: 1fr;
+  }
+
+  .level-examples div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
