@@ -1,5 +1,5 @@
 """App command interface"""
-from pipeline import LegalRiskPipeline
+from ml.pipeline import LegalRiskPipeline
 
 if __name__ == "__main__":
     pipeline = LegalRiskPipeline()

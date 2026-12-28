@@ -1,9 +1,9 @@
 """Save the class id to label mapping so the app doesn't reload the dataset."""
 import json
 import os
-from data.cuad_loader import load_cuad
+from pathlib import Path
 
-OUTPUT_PATH = "saved_models/legal_bert_cuad/id_to_label.json"
+OUTPUT_PATH = Path(__file__).resolve().parent / "saved_models" / "legal_bert_cuad" / "id_to_label.json"
 
 
 def build_id_to_label(df):
@@ -19,6 +19,8 @@ def save_id_to_label(id_to_label, path=OUTPUT_PATH):
 
 
 if __name__ == "__main__":
+    from ml.data.cuad_loader import load_cuad
+
     df = load_cuad()
     id_to_label = build_id_to_label(df)
     save_id_to_label(id_to_label)

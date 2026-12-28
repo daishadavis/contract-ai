@@ -1,7 +1,7 @@
 """Baseline Model for classifying legal contract clauses."""
 import pandas as pd
-from data.cuad_loader import load_cuad
-from preprocessing.clause_splitter import preprocessing
+from ml.data.cuad_loader import load_cuad
+from ml.preprocessing.clause_splitter import preprocessing
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.feature_extraction.text import TfidfVectorizer

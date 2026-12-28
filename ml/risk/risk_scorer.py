@@ -1,6 +1,5 @@
 """Risk scorer for clauses"""
 import pandas as pd
-from preprocessing.clause_splitter import preprocessing
 
 risk_map = {
     # High risk — one-sided or dangerous
@@ -66,6 +65,8 @@ def score_dataframe(df):
 
 
 if __name__ == "__main__":
+    from ml.preprocessing.clause_splitter import preprocessing
+
     df = preprocessing()
     scored_df = score_dataframe(df)
     print(scored_df[["clause", "label", "risk_level"]].head(5))
